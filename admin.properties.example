@@ -1,0 +1,3 @@
+# Copia este archivo como admin.properties y elige una contraseña
+tcg-vault.admin.username=admin
+tcg-vault.admin.password=

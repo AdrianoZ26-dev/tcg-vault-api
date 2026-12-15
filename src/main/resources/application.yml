@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: tcg-vault-api
+  config:
+    # Usuario y contraseña del administrador. No se sube a Git
+    import: optional:file:admin.properties
+  datasource:
+    # La contraseña es solo para desarrollo: MySQL no es accesible desde fuera de este ordenador
+    url: jdbc:mysql://localhost:3307/tcg_vault
+    username: tcg_vault
+    password: tcg_vault
+  sql:
+    init:
+      # Ejecuta schema.sql al arrancar
+      mode: always
+      encoding: UTF-8
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Las tablas las crea schema.sql, no Hibernate
+      ddl-auto: none
+  web:
+    error:
+      # Incluye en la respuesta el mensaje de nuestras excepciones
+      include-message: always
+
+server:
+  # 8081 porque el 8080 lo usa PrestaShop cuando Docker está abierto
+  # En internet, el puerto lo elige el alojamiento con la variable PORT
+  port: ${PORT:8081}
+
+tcg-vault:
+  # Desde dónde se puede llamar a la API. En internet: variable WEB_URL (varias, separadas por comas)
+  web-url: ${WEB_URL:http://localhost:5173}
+  # Aquí se guardan las imágenes de las colecciones importadas
+  data-folder: data
+  # Cambio aproximado, para los precios de One Piece
+  usd-to-eur: 0.93
